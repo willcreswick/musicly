@@ -1,0 +1,299 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    min-height: 100vh;
+    padding: 32px 16px;
+    background-color: #101218;
+    color: #dde4f4;
+    font-family: Arial, sans-serif;
+}
+
+#container {
+    width: min(100%, 720px);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 40px);
+    background-color: #181b25;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px 5px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+    margin-bottom: 24px;
+}
+
+h2 {
+    margin: 24px 0 16px;
+}
+
+.field-label {
+    display: block;
+    margin: 12px 0 6px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="search"],
+input[type="file"],
+select {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #101218;
+    border-radius: 6px;
+    background: #101218;
+    font: inherit;
+    color: #dde4f4;
+}
+
+.inputContainer {
+    margin: 16px 0;
+    padding: 16px;
+    border: 2px solid #101218;
+    border-radius: 10px;
+}
+
+.hint-heading {
+    font-size: 1rem;
+}
+
+.hint-editor-help {
+    color: #aeb8ce;
+    line-height: 1.5;
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.song-autocomplete {
+    position: relative;
+}
+
+.song-suggestions:not([hidden]) {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    max-height: 280px;
+    overflow-y: auto;
+    border: 1px solid #343a49;
+    border-radius: 8px;
+    background: #202431;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+}
+
+.song-suggestion {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 11px 12px;
+    cursor: pointer;
+}
+
+.song-suggestion + .song-suggestion {
+    border-top: 1px solid #343a49;
+}
+
+.song-suggestion span {
+    color: #aeb8ce;
+    font-size: 0.9rem;
+}
+
+.song-suggestion:hover,
+.song-suggestion[aria-selected="true"] {
+    background: #343a49;
+}
+
+.guess-form {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 14px;
+    border: 2px solid #101218;
+    border-radius: 6px;
+    background-color: white;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+}
+
+#add {
+    background-color: #20a361;
+    border-color: #20a361;
+}
+
+#remove {
+    background-color: #be1743;
+    border-color: #be1743;
+}
+
+button:not(#add):not(#remove):not(.primary-button) {
+    border-color: #343a49;
+    background-color: #242938;
+    color: #dde4f4;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.15);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.primary-button {
+    margin-top: 24px;
+    border-color: #2857c5;
+    background-color: #2857c5;
+    color: white;
+}
+
+.primary-button:hover:not(:disabled) {
+    background-color: #1d439c;
+}
+
+#status {
+    min-height: 1.4em;
+    margin-top: 16px;
+}
+
+.selected-song {
+    min-height: 1.4em;
+    margin-top: 12px;
+    color: #9ce0b8;
+}
+
+.guessing-section {
+    margin-top: 24px;
+    padding-top: 8px;
+    border-top: 2px solid #101218;
+}
+
+.guess-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.guess-form .primary-button {
+    margin-top: 0;
+}
+
+.game {
+    display: grid;
+    gap: 16px;
+}
+
+.puzzle-hint {
+    padding: 18px;
+    border: 2px solid #101218;
+    border-radius: 10px;
+}
+
+.puzzle-hint h2 {
+    margin: 0 0 12px;
+}
+
+.puzzle-hint > p {
+    margin-bottom: 16px;
+    line-height: 1.5;
+}
+
+.hint-audio {
+    display: none;
+}
+
+.audio-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.audio-player .play-button {
+    min-width: 76px;
+    border-color: #343a49;
+    background: #242938;
+    color: #dde4f4;
+}
+
+.audio-player input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: #6b8cff;
+}
+
+.audio-time {
+    min-width: 76px;
+    color: #aeb8ce;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.game-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.game-actions .primary-button {
+    margin-top: 0;
+}
+
+.skip-button {
+    border-color: #343a49 !important;
+    background-color: #242938 !important;
+    color: #dde4f4 !important;
+}
+
+.guess-form .song-autocomplete {
+    flex: 1;
+    min-width: 0;
+}
+
+.game-feedback {
+    min-height: 1.4em;
+}
+
+.guessing-section [role="status"] {
+    margin-top: 12px;
+}
+
+.legacy-puzzle-notice {
+    margin-top: 20px;
+    color: #aeb8ce;
+}
+
+.error-message {
+    color: #ff8585;
+}
+
+@media (max-width: 520px) {
+    .guess-form {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .game-actions {
+        flex-direction: column;
+    }
+
+    .audio-player {
+        gap: 8px;
+    }
+}
+
+hr {
+    border: none;
+    height: 2px;
+    background-color: #101218;
+
+    margin-top: 24px;
+}

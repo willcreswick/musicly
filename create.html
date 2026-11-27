@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Musicly | Create a Puzzle</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <main id="container" class="editor">
+            <h1>Create a puzzle</h1>
+            <label class="field-label" for="puzzle-title">Puzzle name</label>
+            <input id="puzzle-title" type="text" maxlength="100" placeholder="Name your puzzle" required>
+
+            <hr>
+
+            <section aria-labelledby="answer-heading">
+                <label class="field-label" for="song-search">Song name</label>
+                <div class="song-autocomplete">
+                    <input
+                        id="song-search"
+                        type="search"
+                        placeholder="Type a song title or artist"
+                        autocomplete="off"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-controls="song-suggestions"
+                        aria-expanded="false">
+                    <div id="song-suggestions" class="song-suggestions" role="listbox" aria-label="Song suggestions" hidden></div>
+                </div>
+                <p id="song-search-status" role="status" aria-live="polite"></p>
+                <p id="selected-song" class="selected-song">No answer song selected.</p>
+            </section>
+
+            <hr>
+
+            <section aria-labelledby="hints-heading">
+                <h2 id="hints-heading">Hints</h2>
+                <p class="hint-editor-help">For each hint, enter an instrument name, a sound, and a text clue.</p>
+                <div id="hints"></div>
+                <div class="button-row">
+                    <button id="add" type="button" aria-label="Add a hint">+</button>
+                    <button id="remove" type="button" aria-label="Remove the last hint">-</button>
+                </div>
+            </section>
+
+            <hr>
+
+            <button id="create-btn" class="primary-button" type="button">Create puzzle</button>
+            <p id="status" role="status" aria-live="polite"></p>
+        </main>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="src/create.js"></script>
+    </body>
+</html>
