@@ -45,7 +45,7 @@ function loadPuzzle() {
 
     let puzzle;
     try {
-        puzzle = JSON.parse(encodedPuzzle);
+        puzzle = JSON.parse(atob(encodedPuzzle));
     } catch {
         showPuzzleError("This puzzle link is invalid or incomplete.");
         return;
