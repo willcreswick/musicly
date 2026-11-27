@@ -337,7 +337,7 @@ async function createPuzzle() {
                 text: hint.text
             })))
         };
-        const puzzleData = encodeURIComponent(JSON.stringify(puzzle));
+        const puzzleData = btoa(encodeURIComponent(JSON.stringify(puzzle)));
         const puzzleUrl = new URL(`index.html?puzzle=${puzzleData}`, window.location.href);
 
         newTab.opener = null;
